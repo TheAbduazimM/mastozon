@@ -1,9 +1,9 @@
 # MASTAZON Anime Platform
 
 Full-stack Node.js + PostgreSQL anime streaming platform with complete OpenAPI 3.1.0 compatibility for:
-- **Watching site**: `mastazon.ru` & `web.mastazon.ru` (`apps/web`, port `3000`)
-- **Admin Control Room**: `admin.mastazon.ru` (`apps/admin`, port `3001`)
-- **REST API & Media Server**: `api.mastazon.ru` (`apps/api`, port `4000`, Swagger UI at `/docs`)
+- **Watching site**: `mastazon.by` & `web.mastazon.by` (`apps/web`, port `3000`)
+- **Admin Control Room**: `admin.mastazon.by` (`apps/admin`, port `3001`)
+- **REST API & Media Server**: `api.mastazon.by` (`apps/api`, port `4000`, Swagger UI at `/docs`)
 
 ## Features
 - **Complete REST API (98 operations, OpenAPI 3.1.0)**: Catalog, seasons, episodes, MP4/HLS/DASH/Embed sources, 2 GB disk MP4 uploader with HTTP `Range` 206 streaming, 5-minute HMAC-signed preview links, subtitles (`vtt`/`srt`/`ass`), intro/outro/recap skip markers, user lists, ratings, watch progress sync, history, notifications, sessions, comments, reports, taxonomy, audit logs, scheduled episode releases, and Gemini AI metadata autofill.
