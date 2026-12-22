@@ -1,9 +1,9 @@
-# MASTAZON Anime Platform
+# mastozon Anime Platform
 
 Full-stack Node.js + PostgreSQL anime streaming platform with complete OpenAPI 3.1.0 compatibility for:
-- **Watching site**: `mastazon.by` & `web.mastazon.by` (`apps/web`, port `3000`)
-- **Admin Control Room**: `admin.mastazon.by` (`apps/admin`, port `3001`)
-- **REST API & Media Server**: `api.mastazon.by` (`apps/api`, port `4000`, Swagger UI at `/docs`)
+- **Watching site**: `mastozon.by` & `web.mastozon.by` (`apps/web`, port `3000`)
+- **Admin Control Room**: `admin.mastozon.by` (`apps/admin`, port `3001`)
+- **REST API & Media Server**: `api.mastozon.by` (`apps/api`, port `4000`, Swagger UI at `/docs`)
 
 ## Features
 - **Complete REST API (98 operations, OpenAPI 3.1.0)**: Catalog, seasons, episodes, MP4/HLS/DASH/Embed sources, 2 GB disk MP4 uploader with HTTP `Range` 206 streaming, 5-minute HMAC-signed preview links, subtitles (`vtt`/`srt`/`ass`), intro/outro/recap skip markers, user lists, ratings, watch progress sync, history, notifications, sessions, comments, reports, taxonomy, audit logs, scheduled episode releases, and Gemini AI metadata autofill.
@@ -53,24 +53,24 @@ Open `shared/theme.css` and edit the top variables:
 ```
 Hover states, borders, glows, active sidebar highlights, badges, and buttons derive automatically via `color-mix()`.
 
-## Production Deployment (`mastazon.ru`, `web.mastazon.ru`, `admin.mastazon.ru`, `api.mastazon.ru`)
+## Production Deployment (`mastozon.by`, `web.mastozon.by`, `admin.mastozon.by`, `api.mastozon.by`)
 
 Production target: **AlmaLinux 9/10 (Contabo VPS) + PostgreSQL 19 + Nginx + systemd**.
 
 1. Build the release archive (Windows PowerShell):
    `powershell -ExecutionPolicy Bypass -File scripts\build-release.ps1`
-   → `dist/mastazon-1.1.0-almalinux.tar.gz`.
-2. Upload and unpack into `/var/www/mastazon`:
+   → `dist/mastozon-1.1.0-almalinux.tar.gz`.
+2. Upload and unpack into `/var/www/mastozon`:
    ```bash
-   mkdir -p /var/www/mastazon
-   tar -xzf mastazon-1.1.0-almalinux.tar.gz -C /var/www/mastazon --strip-components=1
+   mkdir -p /var/www/mastozon
+   tar -xzf mastozon-1.1.0-almalinux.tar.gz -C /var/www/mastozon --strip-components=1
    ```
 3. Run the installer (installs Node.js 20+, PostgreSQL 19, Nginx, systemd units,
    generates `.env` with random secrets, creates the DB role and applies `deploy/db/schema.sql`):
    ```bash
-   sudo bash /var/www/mastazon/deploy/install.sh --domain mastazon.ru --email admin@mastazon.ru --tls
+   sudo bash /var/www/mastozon/deploy/install.sh --domain mastozon.by --email admin@mastozon.by --tls
    ```
-4. Fill OAuth keys in `/var/www/mastazon/.env` and `systemctl restart mastazon-api`.
+4. Fill OAuth keys in `/var/www/mastozon/.env` and `systemctl restart mastozon-api`.
 
 Full step-by-step guide (DNS, TLS, OAuth, backups, updates, troubleshooting, manual install):
 **[deploy/README.md](deploy/README.md)**.
