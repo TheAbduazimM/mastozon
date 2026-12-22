@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.local
+.env.*
+!.env.example
+storage/
+apps/api/storage/
+apps/flutter_app/
+.pgdata/
+dist/
+*.tar.gz
+*.apk
+*.log
+.DS_Store
+Thumbs.db

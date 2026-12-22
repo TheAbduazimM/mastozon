@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MASTOZON | Аниме в собственной озвучке</title>
+  <link rel="icon" type="image/jpeg" href="/shared/logo.jpg" />
+  <meta name="description" content="Mastozon — аниме онлайн в собственной озвучке. Каталог, плеер с пропуском опенинга, списки, история просмотров." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/theme.css?v=1.7.0" />
+  <link rel="stylesheet" href="/css/app.css?v=1.7.0" />
+  <link rel="stylesheet" href="/css/newyear.css?v=1.7.1" />
+  <script src="/runtime-config.js"></script>
+</head>
+<body>
+  <div id="boot-loader" class="boot-loader" aria-live="polite">
+    <div class="boot-spinner">
+      <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+        <circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="4" />
+        <path d="M32 6 A26 26 0 0 1 58 32" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" />
+      </svg>
+      <span id="boot-loader-text">Загрузка</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header"></header>
+  <main id="app-root" class="app-root"></main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile navigation"></nav>
+
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js?v=1.7.2"></script>
+</body>
+</html>

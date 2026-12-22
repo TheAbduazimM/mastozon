@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:19-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mastazon
+      POSTGRES_USER: mastazon
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mastazon_secret}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mastazon -d mastazon"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://mastazon:${POSTGRES_PASSWORD:-mastazon_secret}@postgres:5432/mastazon
+      API_PORT: 4000
+      MEDIA_DIR: /app/storage/media
+    volumes:
+      - media_data:/app/storage/media
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      WEB_PORT: 3000
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-https://api.mastazon.ru}
+      BRAND_NAME: ${BRAND_NAME:-MASTAZON}
+    ports:
+      - "3000:3000"
+
+  admin:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.admin
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      ADMIN_PORT: 3001
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-https://api.mastazon.ru}
+      BRAND_NAME: ${BRAND_NAME:-MASTAZON}
+    ports:
+      - "3001:3001"
+
+volumes:
+  pg_data:
+  media_data:

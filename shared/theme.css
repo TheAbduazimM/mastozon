@@ -1,0 +1,76 @@
+/* ============================================================================
+ * MASTOZON CENTRAL THEME VARIABLES (SINGLE SOURCE OF TRUTH)
+ * ----------------------------------------------------------------------------
+ * Edit ONLY the variables in the "BRAND ACCENT" block below to change the
+ * accent color across the ENTIRE Mastozon platform:
+ *   - mastazon.ru & web.mastazon.ru (Watching Web App)
+ *   - admin.mastazon.ru (Admin Control Room)
+ * ============================================================================ */
+
+:root {
+  /* === BRAND ACCENT (EDIT HERE TO RECOLOR THE WHOLE PLATFORM) === */
+  --brand-accent: #ff9ec4;           /* Primary pink accent (default) */
+  --brand-accent-soft: #edafc8;      /* Admin soft rose accent */
+  --brand-accent-ink: #29101b;       /* High-contrast text on accent buttons */
+  --brand-accent-light: #a92d60;     /* Accent for light theme (WCAG AA) */
+  --brand-accent-light-ink: #ffffff; /* Text on light-theme accent buttons */
+
+  /* Auto-derived tints from --brand-accent (update automatically!) */
+  --brand-accent-hover: color-mix(in srgb, var(--brand-accent) 88%, #ffffff);
+  --brand-accent-active: color-mix(in srgb, var(--brand-accent) 86%, #000000);
+  --brand-accent-tint: color-mix(in srgb, var(--brand-accent) 16%, transparent);
+  --brand-accent-tint-strong: color-mix(in srgb, var(--brand-accent) 26%, transparent);
+  --brand-accent-border: color-mix(in srgb, var(--brand-accent) 42%, transparent);
+  --brand-accent-surface: color-mix(in srgb, var(--brand-accent) 18%, #18181e);
+
+  /* === DARK THEME SURFACES (WEB DEFAULT) === */
+  --bg: #101012;
+  --surface: #19191c;
+  --surface2: #242428;
+  --text: #f8f4f6;
+  --muted: #a7a0a6;
+  --line: #323036;
+  --accent: var(--brand-accent);
+  --accent-text: var(--brand-accent-ink);
+  --danger: #ff9a9a;
+  --success: #a3d5b0;
+  --warning: #e8cb91;
+  --header: rgba(16, 16, 18, 0.96);
+  --shadow: rgba(0, 0, 0, 0.35);
+
+  /* === ADMIN CONTROL ROOM TOKENS === */
+  --admin-bg: #101014;
+  --admin-sidebar: #141419;
+  --admin-panel: #18181e;
+  --admin-panel2: #202027;
+  --admin-line: #2b2b34;
+  --admin-ink: #f5f3f6;
+  --admin-muted: #9997a7;
+  --admin-accent: var(--brand-accent-soft);
+  --admin-accent-dark: var(--brand-accent-surface);
+  --admin-green: #a3d5b0;
+  --admin-yellow: #e8cb91;
+  --admin-red: #f394a1;
+  --admin-radius: 16px;
+}
+
+/* === LIGHT THEME OVERRIDES (WEB & ADMIN) === */
+:root[data-theme="light"] {
+  --bg: #f8f6f7;
+  --surface: #ffffff;
+  --surface2: #f0e9ed;
+  --text: #291820;
+  --muted: #735f69;
+  --line: #e3d6de;
+  --accent: var(--brand-accent-light);
+  --accent-text: var(--brand-accent-light-ink);
+  --brand-accent-hover: color-mix(in srgb, var(--brand-accent-light) 88%, #000000);
+  --brand-accent-tint: color-mix(in srgb, var(--brand-accent-light) 12%, transparent);
+  --brand-accent-tint-strong: color-mix(in srgb, var(--brand-accent-light) 20%, transparent);
+  --brand-accent-border: color-mix(in srgb, var(--brand-accent-light) 38%, transparent);
+  --danger: #b32d39;
+  --success: #217a48;
+  --warning: #9c6a12;
+  --header: rgba(248, 246, 247, 0.96);
+  --shadow: rgba(40, 12, 25, 0.12);
+}

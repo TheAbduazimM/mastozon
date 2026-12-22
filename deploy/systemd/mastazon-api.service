@@ -1,0 +1,18 @@
+[Unit]
+Description=Mastazon REST API & HLS Transcoder (api.mastazon.ru)
+After=network-online.target postgresql-19.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mastazon
+Group=mastazon
+WorkingDirectory=/var/www/mastazon/apps/api
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /var/www/mastazon/apps/api/src/server.js
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

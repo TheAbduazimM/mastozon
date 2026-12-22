@@ -1,0 +1,22 @@
+{
+  "name": "mastazon-platform",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mastazon anime streaming platform — API (api.mastazon.ru), Watching Web App (mastazon.ru & web.mastazon.ru), Admin Panel (admin.mastazon.ru)",
+  "scripts": {
+    "install:all": "npm --prefix apps/api install && npm --prefix apps/web install && npm --prefix apps/admin install",
+    "db:migrate": "node scripts/ensure-local-pg.js && npm --prefix apps/api run db:migrate",
+    "db:seed": "node scripts/ensure-local-pg.js && npm --prefix apps/api run db:seed",
+    "pg:stop": "node -e \"import('./scripts/ensure-local-pg.js').then(m => m.stopLocalPostgresGracefully())\"",
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:admin": "npm --prefix apps/admin run dev",
+    "start:api": "npm --prefix apps/api run start",
+    "start:web": "npm --prefix apps/web run start",
+    "start:admin": "npm --prefix apps/admin run start",
+    "dev": "node scripts/dev.js",
+    "dev:local": "node scripts/local-stack.js",
+    "test": "npm --prefix apps/api test"
+  }
+}

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MASTOZON — Все ссылки</title>
+  <link rel="icon" type="image/jpeg" href="/shared/logo.jpg" />
+  <meta name="description" content="MASTOZON — официальные ссылки: основной сайт, Telegram, YouTube и Instagram." />
+  <meta property="og:title" content="MASTOZON — Все ссылки" />
+  <meta property="og:description" content="Аниме в собственной озвучке. Основной сайт, Telegram, YouTube и Instagram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/theme.css?v=1.3.0" />
+  <script src="/runtime-config.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: var(--font-sans, 'Manrope', system-ui, sans-serif);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: max(28px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(620px 360px at 50% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 72%),
+        radial-gradient(460px 320px at 90% 100%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+    }
+
+    .theme-btn {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: 16px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-soft);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .hub {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: var(--accent);
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 18px 42px -12px color-mix(in srgb, var(--accent) 55%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+
+    .brand-title {
+      margin: 4px 0 0;
+      font-size: clamp(26px, 6vw, 32px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .brand-title .dot { color: var(--accent); }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-soft);
+      max-width: 340px;
+      line-height: 1.5;
+    }
+
+    .links-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+      background: var(--surface-2);
+      box-shadow: 0 12px 28px -14px rgba(0, 0, 0, .55);
+    }
+
+    .link-card:active { transform: translateY(0); }
+
+    .link-card.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink, #12080d);
+      box-shadow: 0 16px 36px -14px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+
+    .link-card.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      box-shadow: 0 20px 42px -14px color-mix(in srgb, var(--accent) 80%, transparent);
+    }
+
+    .link-icon {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .link-card.primary .link-icon {
+      background: rgba(0, 0, 0, .14);
+      color: var(--accent-ink, #12080d);
+    }
+
+    .link-icon.tg { background: rgba(42, 171, 238, .14); color: #2aabee; }
+    .link-icon.yt { background: rgba(255, 0, 51, .14); color: #ff2b4a; }
+    .link-icon.ig { background: rgba(225, 48, 108, .15); color: #e1306c; }
+
+    .link-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .link-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, .14);
+    }
+
+    .link-meta {
+      font-size: 13px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-card.primary .link-meta {
+      color: color-mix(in srgb, var(--accent-ink, #12080d) 78%, transparent);
+    }
+
+    .link-arrow {
+      flex: 0 0 auto;
+      color: var(--text-muted);
+      transition: transform .18s ease, color .18s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .link-card.primary .link-arrow,
+    .link-card.primary:hover .link-arrow {
+      color: var(--accent-ink, #12080d);
+    }
+
+    .hub-footer {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Сменить тему" title="Сменить тему">
+    <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+  </button>
+
+  <main class="hub">
+    <header class="brand-hero">
+      <div class="logo-badge">
+        <img src="/shared/logo.jpg" alt="MASTOZON" />
+      </div>
+      <h1 class="brand-title"><span id="brand-name">MASTOZON</span><span class="dot">.</span></h1>
+      <p class="brand-sub">Аниме в собственной озвучке · Все официальные площадки в одном месте</p>
+    </header>
+
+    <nav class="links-list" aria-label="Официальные ссылки MASTOZON">
+      <a class="link-card primary" id="link-site" href="https://mastozon.by" target="_blank" rel="noopener">
+        <span class="link-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </span>
+        <span class="link-body">
+          <span class="link-title">Основной сайт <span class="link-pill">Смотреть</span></span>
+          <span class="link-meta" id="meta-site">mastozon.by</span>
+        </span>
+        <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+
+      <a class="link-card" id="link-telegram" href="https://t.me/mastozonbot" target="_blank" rel="noopener">
+        <span class="link-icon tg" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
+          </svg>
+        </span>
+        <span class="link-body">
+          <span class="link-title">Telegram</span>
+          <span class="link-meta" id="meta-telegram">Новые серии, анонсы и бот</span>
+        </span>
+        <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+
+      <a class="link-card" id="link-youtube" href="https://youtube.com/@mastozon" target="_blank" rel="noopener">
+        <span class="link-icon yt" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a2.99 2.99 0 0 0-2.104-2.117C19.538 3.57 12 3.57 12 3.57s-7.538 0-9.394.499A2.99 2.99 0 0 0 .502 6.186C0 8.055 0 12 0 12s0 3.945.502 5.814a2.99 2.99 0 0 0 2.104 2.117C4.462 20.43 12 20.43 12 20.43s7.538 0 9.394-.499a2.99 2.99 0 0 0 2.104-2.117C24 15.945 24 12 24 12s0-3.945-.502-5.814zM9.6 15.568V8.432L15.818 12 9.6 15.568z"/>
+          </svg>
+        </span>
+        <span class="link-body">
+          <span class="link-title">YouTube</span>
+          <span class="link-meta" id="meta-youtube">Трейлеры, нарезки и обзоры</span>
+        </span>
+        <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+
+      <a class="link-card" id="link-instagram" href="https://instagram.com/mastozon" target="_blank" rel="noopener">
+        <span class="link-icon ig" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </span>
+        <span class="link-body">
+          <span class="link-title">Instagram</span>
+          <span class="link-meta" id="meta-instagram">Закулисье озвучки и Reels</span>
+        </span>
+        <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+    </nav>
+
+    <footer class="hub-footer">© <span id="year">2026</span> <span id="footer-brand">MASTOZON</span></footer>
+  </main>
+
+  <script>
+    (function () {
+      const cfg = window.__MASTOZON_CONFIG__ || {};
+      const brand = cfg.brandName || 'MASTOZON';
+      const links = cfg.links || {};
+
+      document.getElementById('brand-name').textContent = brand;
+      document.getElementById('footer-brand').textContent = brand;
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+
+      function prettyHost(url) {
+        try {
+          const u = new URL(url);
+          return (u.hostname + u.pathname).replace(/^www\./, '').replace(/\/+$/, '');
+        } catch {
+          return url;
+        }
+      }
+
+      if (links.site) {
+        const el = document.getElementById('link-site');
+        el.href = links.site;
+        document.getElementById('meta-site').textContent = prettyHost(links.site);
+      }
+      if (links.telegram) {
+        document.getElementById('link-telegram').href = links.telegram;
+      }
+      if (links.youtube) {
+        document.getElementById('link-youtube').href = links.youtube;
+      }
+      if (links.instagram) {
+        document.getElementById('link-instagram').href = links.instagram;
+      }
+
+      const THEME_KEY = 'mastazon_theme';
+      const iconEl = document.getElementById('theme-icon');
+      function applyTheme(mode) {
+        const t = mode === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        try { localStorage.setItem(THEME_KEY, t); } catch {}
+        iconEl.innerHTML = t === 'light'
+          ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+          : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      }
+
+      let saved = 'dark';
+      try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch {}
+      applyTheme(saved);
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+      });
+
+      // Automatic New Year seasonal style (Dec 1 – Jan 10)
+      const now = new Date();
+      const sp = new URLSearchParams(window.location.search);
+      const isNY =
+        sp.get('newyear') === '1' ||
+        (sp.get('newyear') !== '0' && ((now.getMonth() === 11 && now.getDate() >= 1) || (now.getMonth() === 0 && now.getDate() <= 10)));
+      if (isNY) {
+        const badge = document.querySelector('.logo-badge');
+        if (badge) {
+          badge.style.position = 'relative';
+          badge.insertAdjacentHTML(
+            'beforeend',
+            '<svg viewBox="0 0 64 52" aria-hidden="true" style="position:absolute;top:-22px;left:-14px;width:54px;height:44px;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));"><path d="M12 36 C16 14, 34 6, 52 16 C45 20, 42 26, 44 35 Z" fill="#d92638"/><rect x="8" y="33" width="39" height="10" rx="5" fill="#f8fafc"/><circle cx="54" cy="18" r="6.5" fill="#f8fafc"/></svg>'
+          );
+        }
+        const foot = document.querySelector('.hub-footer');
+        if (foot) foot.insertAdjacentHTML('beforeend', ' · С Новым Годом! ❄️🎄');
+      }
+    })();
+  </script>
+</body>
+</html>
